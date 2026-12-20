@@ -71,6 +71,7 @@ async function createStoredRefreshToken(userId: number, response: Response): Pro
  * @openapi
  * /api/auth/register:
  *   post:
+ *     tags: [Authentication]
  *     summary: Register a new user
  *     requestBody:
  *       required: true
@@ -177,6 +178,7 @@ authRouter.post("/register", async (request, response, next) => {
  * @openapi
  * /api/auth/login:
  *   post:
+ *     tags: [Authentication]
  *     summary: Log in an existing user
  *     requestBody:
  *       required: true
@@ -247,6 +249,7 @@ authRouter.post("/login", async (request, response, next) => {
         passwordHash: true,
         streakCount: true,
         isActive: true,
+        deletedAt: true,
       },
     });
 
@@ -256,7 +259,7 @@ authRouter.post("/login", async (request, response, next) => {
       });
     }
 
-    if (!user.isActive) {
+    if (!user.isActive || user.deletedAt) {
       return response.status(403).json({
         error: "Account is inactive",
       });
@@ -448,6 +451,7 @@ authRouter.post("/logout", async (request, response, next) => {
  * @openapi
  * /api/auth/me:
  *   get:
+ *     tags: [Authentication]
  *     summary: Get current authenticated user
  *     security:
  *       - bearerAuth: []
