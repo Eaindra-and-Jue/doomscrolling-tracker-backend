@@ -46,3 +46,9 @@ DATABASE_URL="postgresql://postgres:postgres@localhost:5432/doomscrolling_tracke
 Start the server and open `http://localhost:3000/docs/` for the interactive Swagger UI.
 
 The generated OpenAPI document is also available as JSON at `GET /docs.json`.
+
+## Authentication Session Notes
+
+- Refresh and logout use the `refreshToken` HTTP-only cookie.
+- Browser clients must call refresh/logout with credentials enabled.
+- Native Flutter Android/iOS clients must use a secure persistent cookie manager so the refresh cookie is retained and sent with refresh/logout requests.
