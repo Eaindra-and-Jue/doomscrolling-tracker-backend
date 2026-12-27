@@ -19,8 +19,9 @@ model Application {
 
 model Task {
   id       Int    @id @default(autoincrement())
-  userId   String @map("user_id") @db.Uuid
+  userId   String @map("user_id")
   title    String
+  status   String @default("pending")
   position Int    @default(0)
 
   @@index([userId])

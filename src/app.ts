@@ -7,6 +7,7 @@ import { errorHandler } from "./middlewares/error.middleware.ts";
 import { userApplicationRouter } from "./routes/user-applications.routes.ts";
 import { authRouter } from "./routes/auth.routes.ts";
 import { router as applicationsRouter } from "./routes/applications.routes.ts";
+import { taskRouter } from "./routes/tasks.routes.ts";
 
 export const app = express();
 
@@ -20,6 +21,7 @@ app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use(express.json());
 
 app.use("/api/user-applications", userApplicationRouter);
+app.use("/api/tasks", taskRouter);
 app.use("/api/auth", authRouter);
 app.use(applicationsRouter);
 

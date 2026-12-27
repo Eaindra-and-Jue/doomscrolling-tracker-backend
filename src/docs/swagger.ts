@@ -25,6 +25,10 @@ const swaggerOptions: swaggerJsdoc.OAS3Options = {
         name: "User Applications",
         description: "Manage applications selected by the authenticated user",
       },
+      {
+        name: "Tasks",
+        description: "Manage tasks owned by the authenticated user",
+      },
     ],
     components: {
       securitySchemes: {
@@ -64,6 +68,48 @@ const swaggerOptions: swaggerJsdoc.OAS3Options = {
               minimum: 1,
               example: 7,
             },
+          },
+        },
+        TaskStatus: {
+          type: "string",
+          enum: ["pending", "completed"],
+          example: "pending",
+        },
+        Task: {
+          type: "object",
+          required: ["id", "userId", "title", "status", "position"],
+          properties: {
+            id: { type: "integer", example: 14 },
+            userId: { type: "string", example: "1" },
+            title: { type: "string", example: "Take a screen break" },
+            status: { $ref: "#/components/schemas/TaskStatus" },
+            position: { type: "integer", example: 0 },
+          },
+        },
+        TaskRequest: {
+          type: "object",
+          required: ["title"],
+          properties: {
+            title: { type: "string", minLength: 1, example: "Take a screen break" },
+            status: { $ref: "#/components/schemas/TaskStatus" },
+          },
+        },
+        TaskUpdateRequest: {
+          type: "object",
+          minProperties: 1,
+          properties: {
+            title: { type: "string", minLength: 1, example: "Take a screen break" },
+            status: { $ref: "#/components/schemas/TaskStatus" },
+          },
+        },
+        Pagination: {
+          type: "object",
+          required: ["page", "limit", "total", "totalPages"],
+          properties: {
+            page: { type: "integer", example: 1 },
+            limit: { type: "integer", example: 20 },
+            total: { type: "integer", example: 38 },
+            totalPages: { type: "integer", example: 2 },
           },
         },
         ErrorResponse: {
